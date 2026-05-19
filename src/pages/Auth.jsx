@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Lock, User, Shield, Briefcase } from 'lucide-react';
 import { supabase } from '../utils/supabase';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
-const Auth = () => {
+const Auth = ({ setGlobalRole }) => {
   const [isLogin, setIsLogin] = useState(true);
   const [role, setRole] = useState('customer');
   const [loading, setLoading] = useState(false);
@@ -15,6 +15,26 @@ const Auth = () => {
     fullName: ''
   });
   const navigate = useNavigate();
+
+  useEffect(() => {
+    // Dynamic theme preview on role selection during signup
+    if (!isLogin) {
+      if (setGlobalRole) {
+        setGlobalRole(role);
+      }
+    } else {
+      if (setGlobalRole) {
+        setGlobalRole('common');
+      }
+    }
+
+    return () => {
+      // Reset back to common when leaving the auth page
+      if (setGlobalRole) {
+        setGlobalRole('common');
+      }
+    };
+  }, [role, isLogin, setGlobalRole]);
 
   const handleAuth = async (e) => {
     e.preventDefault();
@@ -98,10 +118,10 @@ const Auth = () => {
               onClick={() => setRole('admin')}
               style={{ 
                 padding: '12px 5px', borderRadius: '12px', border: '1px solid var(--glass-border)',
-                background: role === 'admin' ? '#92400e' : 'rgba(255,255,255,0.05)',
+                background: role === 'admin' ? '#ef4444' : 'rgba(255,255,255,0.05)',
                 color: 'white', cursor: 'pointer', fontSize: '0.7rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px',
                 transition: 'all 0.3s ease',
-                boxShadow: role === 'admin' ? '0 0 20px rgba(146, 64, 14, 0.4)' : 'none'
+                boxShadow: role === 'admin' ? '0 0 20px rgba(239, 68, 68, 0.4)' : 'none'
               }}
             >
               <Shield size={18} /> Admin

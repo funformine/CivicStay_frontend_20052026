@@ -19,7 +19,7 @@ import Footer from './components/Footer';
 import { Toaster } from 'react-hot-toast';
 
 function App() {
-  const [role, setRole] = useState('customer');
+  const [role, setRole] = useState('common');
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
@@ -31,7 +31,7 @@ function App() {
           .single();
         if (data) setRole(data.role);
       } else {
-        setRole('customer');
+        setRole('common');
       }
     });
 
@@ -48,12 +48,12 @@ function App() {
         <Navbar />
         <main style={{ minHeight: '80vh', padding: '2rem' }}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home role={role} />} />
             <Route path="/room/:id" element={<RoomDetail />} />
             <Route path="/owner-dashboard/*" element={<OwnerDashboard />} />
             <Route path="/admin-dashboard/*" element={<AdminDashboard />} />
             <Route path="/my-trips" element={<CustomerDashboard />} />
-            <Route path="/auth" element={<Auth />} />
+            <Route path="/auth" element={<Auth setGlobalRole={setRole} />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/terms" element={<Terms />} />

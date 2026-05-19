@@ -14,21 +14,21 @@
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Admin Theme (Bronze/Brown) */
+/* Admin Theme (Crimson/Red) */
 .theme-admin {
-  --accent-gradient: linear-gradient(135deg, #78350f 0%, #92400e 100%);
-  --success: #d97706;
+  --accent-gradient: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #7f1d1d 100%);
+  --success: #f87171;
 }
 
 /* Owner Theme (Emerald/Green) */
 .theme-owner {
-  --accent-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  --accent-gradient: linear-gradient(135deg, #059669 0%, #10b981 50%, #064e3b 100%);
   --success: #34d399;
 }
 
 /* Customer Theme (Electric Blue) */
 .theme-customer {
-  --accent-gradient: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  --accent-gradient: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #1e3a8a 100%);
   --success: #60a5fa;
 }
 
